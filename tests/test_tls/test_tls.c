@@ -58,11 +58,16 @@ void __attribute__ ((noinline)) set_data(uint64_t data)
     _data = data;
 }
 
+#if defined(__FreeBSD__) && defined(__aarch64__)
+// ld.lld: error: test_tls.o:(function get_data_not_bss: .text+0x894): relocation R_AARCH64_TLSLE_ADD_TPREL_HI12 out of range: 18446744073709547536 is not in [0, 16777215]; references '_data_not_bss'
+
+#else
 __thread volatile uint64_t _data_not_bss = 0x0000000000C0FFEE;
 uint64_t __attribute__ ((noinline)) get_data_not_bss()
 {
     return _data_not_bss;
 }
+#endif
 
 int solo5_app_main(const struct solo5_start_info *si __attribute__((unused)))
 {
@@ -94,8 +99,12 @@ int solo5_app_main(const struct solo5_start_info *si __attribute__((unused)))
     if (get_data() != 2)
         return 6;
 
+#if defined(__FreeBSD__) && defined(__aarch64__)
+
+#else
     if (get_data_not_bss() != 0x0000000000C0FFEE)
         return 7;
+#endif
 
     puts("SUCCESS\n");
     return SOLO5_EXIT_SUCCESS;

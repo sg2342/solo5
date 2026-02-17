@@ -88,8 +88,12 @@
     (((~0UL) << (l)) & (~0UL >> (63 - (h))))
 
 /* Definitions of Page tables */
+#ifndef PAGE_SHIFT
 #define PAGE_SHIFT  12
+#endif
+#ifndef PAGE_SIZE
 #define PAGE_SIZE   (1 << (PAGE_SHIFT))
+#endif
 
 /*
  * Hardware page table definitions.

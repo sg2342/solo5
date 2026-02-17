@@ -57,6 +57,11 @@
 
 #include "hvt_gdb_freebsd_x86_64.c"
 
+#elif defined(__FreeBSD__) && defined(__aarch64__)
+
+#include "hvt_gdb_freebsd_x86_64.c"
+#pragma clang diagnostic ignored "-Wtautological-constant-out-of-range-compare"
+
 #elif defined(__OpenBSD__) && defined(__x86_64__)
 
 #include "hvt_gdb_openbsd_x86_64.c"

@@ -277,6 +277,10 @@ case ${HOST_CC_MACHINE} in
         CONFIG_HOST_ARCH=ppc64le CONFIG_HOST=Linux
         CONFIG_SPT_TENDER=1
         ;;
+    aarch64-*freebsd*)
+        CONFIG_HOST_ARCH=aarch64 CONFIG_HOST=FreeBSD
+        CONFIG_HVT_TENDER=1
+        ;;
     x86_64-*freebsd*)
         CONFIG_HOST_ARCH=x86_64 CONFIG_HOST=FreeBSD
         CONFIG_HVT_TENDER=1
